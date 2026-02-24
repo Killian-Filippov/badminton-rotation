@@ -1,0 +1,59 @@
+<!-- 比赛进度 -->
+<view class="progress-section" wx:if="{{matches.length > 0}}">
+  <text class="progress-text">比赛进度: {{completedCount}}/{{totalCount}} 局已完成</text>
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+  </view>
+</view>
+
+<!-- 顶部操作栏 -->
+<view class="action-bar">
+  <button class="btn-secondary btn-small" bindtap="goToResults">统计</button>
+  <button class="btn-primary btn-small" bindtap="finishMatches">完成</button>
+</view>
+
+<!-- 对阵列表 -->
+<view class="match-list">
+  <view class="match-card" wx:for="{{matches}}" wx:key="round">
+    <!-- 对阵头部：局数和状态 -->
+    <view class="match-header">
+      <text class="match-round">第 {{item.round}} 局</text>
+      <view class="match-status {{item.winner ? 'finished' : 'pending'}}">
+        {{item.winner ? '已结束' : '待比赛'}}
+      </view>
+    </view>
+
+    <!-- 对阵内容：队伍对阵 -->
+    <view class="match-content">
+      <view class="team">
+        <text class="team-name">{{item.team1.join(' & ')}}</text>
+        <text class="team-score" wx:if="{{item.score}}">{{item.score.team1}}</text>
+        <text class="team-score placeholder" wx:else>--</text>
+      </view>
+      <text class="vs">VS</text>
+      <view class="team">
+        <text class="team-name">{{item.team2.join(' & ')}}</text>
+        <text class="team-score" wx:if="{{item.score}}">{{item.score.team2}}</text>
+        <text class="team-score placeholder" wx:else>--</text>
+      </view>
+    </view>
+
+    <!-- 胜方显示 -->
+    <view class="match-winner" wx:if="{{item.winner}}">
+      <text>胜方: {{item.winner === 1 ? item.team1.join(' & ') : item.team2.join(' & ')}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="match-actions">
+      <button class="btn-secondary" bindtap="recordScore" data-index="{{index}}">
+        {{item.score ? '修改比分' : '录入比分'}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-state" wx:if="{{matches.length === 0}}">
+  <text class="empty-text">暂无对阵表</text>
+  <button class="btn-secondary" bindtap="goBack">返回设置</button>
+</view>

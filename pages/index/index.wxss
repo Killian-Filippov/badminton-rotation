@@ -1,0 +1,78 @@
+/* 页面标题 */
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 50rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+/* 表单项 */
+.form-item {
+  margin-bottom: 36rpx;
+}
+
+/* 标签 */
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+/* 单选项 */
+.radio-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 30rpx;
+  color: #333;
+  padding: 16rpx 20rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.radio-item:active {
+  background: #e9ecef;
+  transform: scale(0.98);
+}
+
+.radio-item radio {
+  transform: scale(1.2);
+}
+
+.radio-item text {
+  margin-left: 16rpx;
+  font-weight: 500;
+}
+
+/* 按钮区域 */
+.btn-wrapper {
+  margin-top: 60rpx;
+}
+
+.btn-wrapper .btn-primary {
+  width: 100%;
+  padding: 32rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+}
+
+/* 提示信息 */
+.hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
+  line-height: 1.6;
+}
+
+/* 示例文本 */
+.example {
+  font-size: 24rpx;
+  color: #4CAF50;
+  margin-top: 8rpx;
+}

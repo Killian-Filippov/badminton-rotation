@@ -1,0 +1,39 @@
+<!-- 页面标题 -->
+<view class="title">比赛结果</view>
+
+<!-- 排名表格 -->
+<view class="result-table card" wx:if="{{rankings.length > 0}}">
+  <!-- 表头 -->
+  <view class="table-header">
+    <view class="cell cell-rank">排名</view>
+    <view class="cell cell-name">姓名</view>
+    <view class="cell cell-matches">上场</view>
+    <view class="cell cell-wins">胜</view>
+    <view class="cell cell-losses">负</view>
+    <view class="cell cell-rate">胜率</view>
+  </view>
+
+  <!-- 排名列表 -->
+  <view class="table-row" wx:for="{{rankings}}" wx:key="id">
+    <view class="cell cell-rank">
+      <text class="rank-badge rank-{{item.rank}}">{{item.rank}}</text>
+    </view>
+    <view class="cell cell-name">{{item.name}}</view>
+    <view class="cell cell-matches">{{item.matches}}</view>
+    <view class="cell cell-wins">{{item.wins}}</view>
+    <view class="cell cell-losses">{{item.losses}}</view>
+    <view class="cell cell-rate">{{item.winRate}}%</view>
+  </view>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-state" wx:if="{{!hasData}}">
+  <text class="empty-text">暂无比赛数据</text>
+  <button class="btn-secondary" bindtap="backToMatches">返回对阵表</button>
+</view>
+
+<!-- 操作按钮 -->
+<view class="actions" wx:if="{{hasData}}">
+  <button class="btn-secondary" bindtap="backToMatches">返回对阵表</button>
+  <button class="btn-primary" bindtap="newMatch">新的比赛</button>
+</view>

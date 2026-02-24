@@ -1,0 +1,194 @@
+/* 页面标题 */
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 50rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+/* 结果表格 */
+.result-table {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 表头 */
+.table-header {
+  display: flex;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 28rpx 0;
+}
+
+.table-header .cell {
+  font-weight: 600;
+  color: #666;
+  font-size: 26rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 表格行 */
+.table-row {
+  display: flex;
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background 0.2s ease;
+}
+
+.table-row:active {
+  background: #f8f9fa;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:nth-child(even) {
+  background: #fafafa;
+}
+
+/* 单元格 */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.cell-rank {
+  flex: 0 0 90rpx;
+}
+
+.cell-name {
+  flex: 1;
+  justify-content: flex-start;
+  padding-left: 24rpx;
+  font-weight: 500;
+}
+
+.cell-matches,
+.cell-wins,
+.cell-losses,
+.cell-rate {
+  flex: 0 0 90rpx;
+  font-weight: 600;
+}
+
+/* 排名徽章 */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #9E9E9E, #757575);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.rank-1 {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 215, 0, 0.4);
+}
+
+.rank-2 {
+  background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+  box-shadow: 0 4rpx 12rpx rgba(192, 192, 192, 0.3);
+}
+
+.rank-3 {
+  background: linear-gradient(135deg, #CD7F32 0%, #A0522D 100%);
+  box-shadow: 0 4rpx 12rpx rgba(205, 127, 50, 0.3);
+}
+
+/* 胜率高亮 */
+.rate-high {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.rate-medium {
+  color: #FF9800;
+  font-weight: bold;
+}
+
+.rate-low {
+  color: #f44336;
+  font-weight: bold;
+}
+
+/* 操作按钮 */
+.actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 50rpx;
+}
+
+.actions button {
+  flex: 1;
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 150rpx 0;
+}
+
+.empty-icon {
+  font-size: 150rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.3;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 26rpx;
+  color: #bbb;
+}
+
+/* 统计卡片 */
+.stats-summary {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  padding: 24rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #999;
+}

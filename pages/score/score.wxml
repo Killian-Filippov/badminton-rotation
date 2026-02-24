@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="match-header">
+    <text class="round-title">第 {{match.round}} 局</text>
+  </view>
+
+  <view class="match-content">
+    <view class="team team-1">
+      <text class="team-names">{{team1Names}}</text>
+      <text class="team-label">队 1</text>
+    </view>
+
+    <text class="vs">VS</text>
+
+    <view class="team team-2">
+      <text class="team-names">{{team2Names}}</text>
+      <text class="team-label">队 2</text>
+    </view>
+  </view>
+
+  <view class="score-inputs">
+    <view class="score-input-wrapper">
+      <input
+        type="digit"
+        class="score-input"
+        value="{{score1}}"
+        placeholder="-"
+        bindinput="onTeam1ScoreChange"
+        maxlength="2"
+      />
+    </view>
+
+    <view class="score-divider">:</view>
+
+    <view class="score-input-wrapper">
+      <input
+        type="digit"
+        class="score-input"
+        value="{{score2}}"
+        placeholder="-"
+        bindinput="onTeam2ScoreChange"
+        maxlength="2"
+      />
+    </view>
+  </view>
+
+  <view class="winner-indicator" wx:if="{{winner}}">
+    <text class="winner-text">胜方: 队 {{winner}}</text>
+  </view>
+
+  <view class="error-message" wx:if="{{errorMessage}}">
+    <text class="error-text">{{errorMessage}}</text>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-cancel" bindtap="cancel">取消</button>
+    <button class="btn btn-save" bindtap="save">保存</button>
+  </view>
+</view>

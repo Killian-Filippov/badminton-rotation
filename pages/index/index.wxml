@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="card">
+    <view class="title">比赛设置</view>
+    <view class="form-item">
+      <text class="label">比赛局数</text>
+      <input
+        class="input"
+        type="number"
+        value="{{roundCount}}"
+        bindinput="onRoundCountChange"
+        placeholder="请输入比赛局数（1-50）"
+        maxlength="2"
+      />
+      <text class="hint">建议局数：10局（可根据人数调整）</text>
+    </view>
+    <view class="form-item">
+      <text class="label">比赛类型</text>
+      <radio-group bindchange="onMatchTypeChange">
+        <label class="radio-item">
+          <radio value="singles" checked="{{matchType === 'singles'}}" />
+          <text>单打（1 vs 1）</text>
+        </label>
+        <label class="radio-item">
+          <radio value="doubles" checked="{{matchType === 'doubles'}}" />
+          <text>双打（2 vs 2）</text>
+        </label>
+      </radio-group>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">参赛者名单</view>
+    <textarea
+      class="textarea"
+      value="{{playerNames}}"
+      bindinput="onPlayerNamesChange"
+      placeholder="请输入参赛者姓名，每行一个&#10;例如：&#10;张三&#10;李四&#10;王五&#10;赵六"
+      maxlength="500"
+      show-confirm-bar="{{false}}"
+    />
+    <text class="hint">双打需要至少4人，单打需要至少2人</text>
+    <text class="hint example">示例：张三、李四、王五、赵六（每人一行）</text>
+  </view>
+
+  <view class="btn-wrapper">
+    <button class="btn-primary" bindtap="generateMatches">生成对阵表</button>
+  </view>
+</view>
